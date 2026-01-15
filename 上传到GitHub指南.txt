@@ -1,0 +1,117 @@
+=== 上传 devops-test-project 到 GitHub 的步骤 ===
+
+前提：
+1. 已在 GitHub 上创建了新仓库（例如：devops-test-project）
+2. 已安装 Git（检查：git --version）
+3. 已配置 Git 用户信息（如未配置，见下方）
+
+-----------------------------------------------------
+
+【如果还没配置 Git 用户信息，先执行这两条】
+
+git config --global user.name "你的GitHub用户名"
+git config --global user.email "你的GitHub邮箱"
+
+-----------------------------------------------------
+
+【开始上传代码】
+
+1. 打开 PowerShell 或 CMD
+
+2. 进入项目目录：
+cd "D:\3333333333333333\河北科技工程职业技术大学\基于jenkins构建Devops一体化开发运维平台\JenkinsDevOps\test\devops-test-project"
+
+3. 查看当前状态（可选）：
+git status
+
+4. 添加 README.md 到 Git：
+git add README.md
+
+5. 提交更改：
+git commit -m "添加项目文档"
+
+6. 添加远程仓库地址（⚠️ 替换成你的仓库地址）：
+git remote add origin https://github.com/你的用户名/devops-test-project.git
+
+7. 查看远程仓库（可选）：
+git remote -v
+
+8. 推送到 GitHub（首次推送）：
+git push -u origin master
+
+   如果你的分支是 main，使用：
+   git push -u origin main
+
+   如果需要重命名分支为 main：
+   git branch -M main
+   git push -u origin main
+
+-----------------------------------------------------
+
+【如果推送时要求登录】
+
+方法1：使用 Personal Access Token（推荐）
+1. 访问：https://github.com/settings/tokens
+2. 点击 "Generate new token" → "Generate new token (classic)"
+3. 勾选 "repo" 权限
+4. 生成 token 并复制
+5. 推送时输入：
+   - Username：你的 GitHub 用户名
+   - Password：粘贴刚才复制的 token（不是密码！）
+
+方法2：使用 SSH（需要先配置 SSH 密钥）
+
+-----------------------------------------------------
+
+【验证上传成功】
+
+1. 访问你的 GitHub 仓库页面：
+   https://github.com/你的用户名/devops-test-project
+
+2. 应该能看到：
+   - app.py
+   - test_app.py
+   - requirements.txt
+   - README.md
+   - .gitignore
+
+3. 复制仓库地址（HTTPS 格式）：
+   https://github.com/你的用户名/devops-test-project.git
+
+-----------------------------------------------------
+
+【在 DevOps 平台中使用】
+
+创建项目时填写：
+
+项目名称：DevOps测试项目
+Git地址：https://github.com/你的用户名/devops-test-project.git
+分支：master 或 main（看你推送的是哪个分支）
+Jenkins任务：（留空自动生成）
+项目描述：用于测试CI/CD流程的Python计算器
+
+-----------------------------------------------------
+
+【常见问题】
+
+Q: 提示 "failed to push some refs"？
+A: 可能是分支名不匹配，尝试：
+   git branch -M main
+   git push -u origin main
+
+Q: 提示 "remote origin already exists"？
+A: 说明已经添加过远程仓库，如果地址错了，先删除再添加：
+   git remote remove origin
+   git remote add origin https://github.com/新地址.git
+
+Q: 推送很慢或卡住？
+A: 可能是网络问题，可以：
+   - 使用 VPN
+   - 或使用国内 Git 托管平台（Gitee）
+
+Q: 提示需要认证？
+A: 使用 Personal Access Token 代替密码（见上方"如果推送时要求登录"）
+
+-----------------------------------------------------
+
+完成后，你就可以在 GitHub 上看到你的项目了！
